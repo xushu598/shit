@@ -34,6 +34,14 @@
           <el-icon><Location /></el-icon>
           <span>数字徽章</span>
         </el-menu-item>
+        <el-menu-item index="/quiz">
+          <el-icon><Document /></el-icon>
+          <span>题库管理</span>
+        </el-menu-item>
+        <el-menu-item index="/graph">
+          <el-icon><Connection /></el-icon>
+          <span>数字图谱</span>
+        </el-menu-item>
         <el-menu-item index="/hotel">
           <el-icon><House /></el-icon>
           <span>酒店推荐</span>

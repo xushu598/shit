@@ -5,10 +5,57 @@
   box-sizing: border-box;
 }
 
+.collection-card {
+  margin-bottom: 20rpx;
+  padding: 24rpx;
+  background: #fbf8f1;
+  border: 1rpx solid #e2d7c3;
+  border-radius: 8rpx;
+}
+
+.collection-title {
+  color: #201a17;
+  font-size: 30rpx;
+  font-weight: 700;
+  font-family: 'Noto Serif SC', 'Songti SC', serif;
+}
+
+.collection-count {
+  color: #a9362d;
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-top: 10rpx;
+}
+
+.collection-track {
+  height: 12rpx;
+  margin-top: 14rpx;
+  overflow: hidden;
+  border-radius: 999rpx;
+  background: #f3ead7;
+}
+
+.collection-fill {
+  height: 100%;
+  border-radius: 999rpx;
+  background: linear-gradient(90deg, #a9362d, #b98a3c);
+}
+
 .badge-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20rpx;
+}
+
+.badge-card.unearned {
+  opacity: 0.56;
+  filter: grayscale(1);
+}
+
+.badge-status {
+  margin-top: 12rpx;
+  color: #8b7a67;
+  font-size: 22rpx;
 }
 
 .badge-card {

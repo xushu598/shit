@@ -45,4 +45,6 @@ public class UserBadgeVO {
     private String routeName;
 
     private LocalDateTime earnedTime;
+
+    private Boolean earned;
 }

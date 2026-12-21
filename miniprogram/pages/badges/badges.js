@@ -3,6 +3,9 @@ const { get } = require('../../utils/request')
 Page({
   data: {
     badges: [],
+    total: 0,
+    earned: 0,
+    progressPercent: 0,
     loading: false,
     needLogin: false
   },
@@ -13,8 +16,18 @@ Page({
 
   loadBadges() {
     this.setData({ loading: true, needLogin: false })
-    get('/badges/mine').then((data) => {
-      this.setData({ badges: data || [], loading: false })
+    get('/badges/collection').then((data) => {
+      const items = (data && data.items) || []
+      const total = data && data.total ? data.total : items.length
+      const earned = data && data.earned ? data.earned : 0
+      const progressPercent = total > 0 ? Math.round(earned / total * 100) : 0
+      this.setData({
+        badges: items,
+        total,
+        earned,
+        progressPercent,
+        loading: false
+      })
     }).catch((err) => {
       this.setData({ loading: false })
       if (err && err.code === 401) {

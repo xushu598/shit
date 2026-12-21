@@ -62,6 +62,18 @@ const routes = [
         meta: { title: '数字徽章' }
       },
       {
+        path: 'quiz',
+        name: 'Quiz',
+        component: () => import('@/views/QuizList.vue'),
+        meta: { title: '题库管理' }
+      },
+      {
+        path: 'graph',
+        name: 'Graph',
+        component: () => import('@/views/Graph.vue'),
+        meta: { title: '数字图谱' }
+      },
+      {
         path: 'hotel',
         name: 'Hotel',
         component: () => import('@/views/HotelList.vue'),
