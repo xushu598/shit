@@ -7,10 +7,16 @@ const API_PREFIX = '/api'
 function request(options) {
   return new Promise((resolve, reject) => {
     const token = app.globalData.token || wx.getStorageSync('token')
+    const data = {}
+    Object.keys(options.data || {}).forEach((key) => {
+      if (options.data[key] !== undefined) {
+        data[key] = options.data[key]
+      }
+    })
     wx.request({
       url: app.globalData.baseUrl + API_PREFIX + options.url,
       method: options.method || 'GET',
-      data: options.data || {},
+      data,
       timeout: options.timeout || 10000,
       header: {
         'Content-Type': 'application/json',
