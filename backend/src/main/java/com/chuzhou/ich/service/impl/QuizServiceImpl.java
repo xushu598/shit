@@ -3,24 +3,32 @@ package com.chuzhou.ich.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.chuzhou.ich.common.BadgeEligibility;
+import com.chuzhou.ich.entity.Badge;
 import com.chuzhou.ich.entity.PointsRecord;
 import com.chuzhou.ich.entity.Question;
 import com.chuzhou.ich.entity.QuizRecord;
 import com.chuzhou.ich.entity.User;
+import com.chuzhou.ich.entity.UserBadge;
 import com.chuzhou.ich.exception.BusinessException;
+import com.chuzhou.ich.mapper.BadgeMapper;
 import com.chuzhou.ich.mapper.PointsRecordMapper;
 import com.chuzhou.ich.mapper.QuestionMapper;
 import com.chuzhou.ich.mapper.QuizRecordMapper;
+import com.chuzhou.ich.mapper.UserBadgeMapper;
 import com.chuzhou.ich.mapper.UserMapper;
 import com.chuzhou.ich.po.QuestionVO;
 import com.chuzhou.ich.po.QuizResultVO;
 import com.chuzhou.ich.po.QuizSubmitDTO;
+import com.chuzhou.ich.po.RouteBadgeVO;
 import com.chuzhou.ich.service.QuizService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
+import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -34,6 +42,8 @@ public class QuizServiceImpl extends ServiceImpl<QuestionMapper, Question> imple
     private final QuizRecordMapper quizRecordMapper;
     private final PointsRecordMapper pointsRecordMapper;
     private final UserMapper userMapper;
+    private final BadgeMapper badgeMapper;
+    private final UserBadgeMapper userBadgeMapper;
 
     @Override
     public List<QuestionVO> randomQuestions(int count, Integer difficulty) {
@@ -126,8 +136,58 @@ public class QuizServiceImpl extends ServiceImpl<QuestionMapper, Question> imple
         result.setCorrect(correct);
         result.setScore(score);
         result.setPointsEarned(pointsEarned);
+        result.setNewBadge(awardQuizBadge(userId, score));
         result.setItems(items);
         return result;
+    }
+
+    /** 答题徽章：单次达到指定分数即可获得一次。 */
+    private RouteBadgeVO awardQuizBadge(Long userId, int score) {
+        List<Badge> badges = badgeMapper.selectList(new LambdaQueryWrapper<Badge>()
+                .eq(Badge::getStatus, 1)
+                .eq(Badge::getUnlockType, "QUIZ_SCORE"));
+        for (Badge badge : badges) {
+            int threshold = badge.getUnlockValue() == null ? 0 : badge.getUnlockValue();
+            if (score < threshold || !BadgeEligibility.withinTime(badge, LocalDateTime.now())) {
+                continue;
+            }
+            long exists = userBadgeMapper.selectCount(new LambdaQueryWrapper<UserBadge>()
+                    .eq(UserBadge::getUserId, userId)
+                    .eq(UserBadge::getBadgeId, badge.getId()));
+            if (exists > 0 || !BadgeEligibility.hasQuota(badge)) {
+                continue;
+            }
+
+            UserBadge userBadge = new UserBadge();
+            userBadge.setUserId(userId);
+            userBadge.setBadgeId(badge.getId());
+            userBadge.setEarnedTime(LocalDateTime.now());
+            userBadge.setStatus(1);
+            int issued = badge.getIssuedQuantity() == null ? 0 : badge.getIssuedQuantity();
+            if (StringUtils.hasText(badge.getSerialPrefix())) {
+                userBadge.setSerialNo(badge.getSerialPrefix() + String.format("%03d", issued + 1));
+            }
+            userBadgeMapper.insert(userBadge);
+            badge.setIssuedQuantity(issued + 1);
+            badgeMapper.updateById(badge);
+
+            RouteBadgeVO vo = new RouteBadgeVO();
+            vo.setId(badge.getId());
+            vo.setCode(badge.getCode());
+            vo.setName(badge.getName());
+            vo.setDescription(badge.getDescription());
+            vo.setImage(badge.getImage());
+            vo.setMaterial(badge.getMaterial());
+            vo.setDesignStyle(badge.getDesignStyle());
+            vo.setDesignDesc(badge.getDesignDesc());
+            vo.setRarity(badge.getRarity());
+            vo.setLimited(badge.getLimited());
+            vo.setTotalQuantity(badge.getTotalQuantity());
+            vo.setIssuedQuantity(badge.getIssuedQuantity());
+            vo.setSerialPrefix(badge.getSerialPrefix());
+            return vo;
+        }
+        return null;
     }
 
     /** 归一化答案：去空格、转大写、排序（多选题） */

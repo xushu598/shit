@@ -1,7 +1,7 @@
 USE `cz_ich`;
 
 UPDATE `badge`
-SET `image` = '/assets/badges/fy-drum.svg'
+SET `image` = '/assets/badges/fy-drum.png'
 WHERE `id` = 1;
 
 INSERT INTO `route`
@@ -14,12 +14,12 @@ VALUES
 INSERT IGNORE INTO `route_stop`
 (`id`, `route_id`, `stop_order`, `name`, `address`, `longitude`, `latitude`, `coordinate_source`, `location_precision`, `project_id`, `description`, `source_url`, `completable`, `status`)
 VALUES
-(4, 4, 1, '天长市文化馆', '安徽省天长市', NULL, NULL, NULL, 'approximate', 23, '关联天官画、天长民歌等项目的数字文化节点。', NULL, 1, 1),
-(5, 4, 2, '天长传统技艺展示点', '安徽省天长市', NULL, NULL, NULL, 'approximate', 45, '关联秦栏卤鹅、千秋宴和传统医药等项目的数字文化节点。', NULL, 1, 1),
-(6, 5, 1, '来安县文化馆', '安徽省来安县', NULL, NULL, NULL, 'approximate', 15, '关联洪山戏、来安灯舞等项目的数字文化节点。', NULL, 1, 1),
-(7, 5, 2, '独山乡传统灯舞展示点', '安徽省来安县独山乡', NULL, NULL, NULL, 'approximate', 17, '关联手狮灯、秧歌灯等来安灯舞项目的数字文化节点。', NULL, 1, 1),
-(8, 6, 1, '定远县文化馆', '安徽省定远县', NULL, NULL, NULL, 'approximate', 50, '关联定远民歌、九梓锣鼓等项目的数字文化节点。', NULL, 1, 1),
-(9, 6, 2, '池河镇传统技艺展示点', '安徽省定远县池河镇', NULL, NULL, NULL, 'approximate', 56, '关联池河雪片糕、三和千张等定远传统技艺的数字文化节点。', NULL, 1, 1);
+(4, 4, 1, '天长市文化馆', '安徽省天长市', 119.012585, 32.695081, 'public_web_poi', 'poi', 23, '关联天官画、天长民歌等项目的数字文化节点。', NULL, 1, 1),
+(5, 4, 2, '天长传统技艺展示点', '安徽省天长市', 119.004817, 32.667571, 'public_web_poi', 'county', 45, '关联秦栏卤鹅、千秋宴和传统医药等项目的数字文化节点。', NULL, 1, 1),
+(6, 5, 1, '来安县文化馆', '安徽省来安县', 118.441913, 32.456067, 'public_web_poi', 'poi', 15, '关联洪山戏、来安灯舞等项目的数字文化节点。', NULL, 1, 1),
+(7, 5, 2, '独山乡传统灯舞展示点', '安徽省来安县独山乡', 118.661962, 32.442007, 'public_web_poi', 'approximate', 17, '关联手狮灯、秧歌灯等来安灯舞项目的数字文化节点。', NULL, 1, 1),
+(8, 6, 1, '定远县文化馆', '安徽省定远县', 117.691150, 32.529669, 'public_web_poi', 'poi', 50, '关联定远民歌、九梓锣鼓等项目的数字文化节点。', NULL, 1, 1),
+(9, 6, 2, '池河镇传统技艺展示点', '安徽省定远县池河镇', 117.945290, 32.521420, 'public_web_poi', 'approximate', 56, '关联池河雪片糕、三和千张等定远传统技艺的数字文化节点。', NULL, 1, 1);
 
 INSERT IGNORE INTO `route_task`
 (`id`, `route_id`, `stop_id`, `title`, `task_type`, `content`, `options`, `answer`, `required`, `sort`, `status`)
@@ -34,6 +34,6 @@ VALUES
 INSERT INTO `badge`
 (`id`, `code`, `name`, `description`, `image`, `material`, `design_style`, `design_desc`, `rarity`, `limited`, `total_quantity`, `issued_quantity`, `serial_prefix`, `start_time`, `end_time`, `route_id`, `unlock_type`, `unlock_value`, `status`)
 VALUES
-(2, 'TC-CRAFT', '天长匠心', '完成天长匠心与医药文化线全部必做任务后获得。', '/assets/badges/tc-craft.svg', '铜质珐琅', '天官纹样', '以天官画轮廓和鎏金纹样组成，象征天长传统技艺。', '限定', 1, 100, 0, 'TC-CRAFT-', '2026-10-01 00:00:00', '2026-12-31 23:59:59', 4, 'ALL_REQUIRED', 0, 1),
-(3, 'LA-LIGHT', '来安灯影', '完成来安灯舞与地方戏曲线全部必做任务后获得。', '/assets/badges/la-light.svg', '铜质烤漆', '灯舞剪影', '以花灯与舞者剪影为设计元素，突出来安灯舞。', '限定', 1, 100, 0, 'LA-LIGHT-', '2026-10-01 00:00:00', '2026-12-31 23:59:59', 5, 'ALL_REQUIRED', 0, 1),
-(4, 'DY-RHYTHM', '定远鼓韵', '完成定远民间音乐与技艺线全部必做任务后获得。', '/assets/badges/dy-rhythm.svg', '黄铜鎏金', '锣鼓韵律', '以鼓、锣和祥云纹样组成，呼应定远民间音乐。', '限定', 1, 100, 0, 'DY-RHYTHM-', '2026-10-01 00:00:00', '2026-12-31 23:59:59', 6, 'ALL_REQUIRED', 0, 1);
+(2, 'TC-CRAFT', '天长匠心', '完成天长匠心与医药文化线全部必做任务后获得。', '/assets/badges/tc-craft.png', '铜质珐琅', '天官纹样', '以天官画轮廓和鎏金纹样组成，象征天长传统技艺。', '限定', 1, 100, 0, 'TC-CRAFT-', '2026-10-01 00:00:00', '2026-12-31 23:59:59', 4, 'ALL_REQUIRED', 0, 1),
+(3, 'LA-LIGHT', '来安灯影', '完成来安灯舞与地方戏曲线全部必做任务后获得。', '/assets/badges/la-light.png', '铜质烤漆', '灯舞剪影', '以花灯与舞者剪影为设计元素，突出来安灯舞。', '限定', 1, 100, 0, 'LA-LIGHT-', '2026-10-01 00:00:00', '2026-12-31 23:59:59', 5, 'ALL_REQUIRED', 0, 1),
+(4, 'DY-RHYTHM', '定远鼓韵', '完成定远民间音乐与技艺线全部必做任务后获得。', '/assets/badges/dy-rhythm.png', '黄铜鎏金', '锣鼓韵律', '以鼓、锣和祥云纹样组成，呼应定远民间音乐。', '限定', 1, 100, 0, 'DY-RHYTHM-', '2026-10-01 00:00:00', '2026-12-31 23:59:59', 6, 'ALL_REQUIRED', 0, 1);

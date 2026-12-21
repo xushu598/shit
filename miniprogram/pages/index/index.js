@@ -124,6 +124,10 @@ Page({
     wx.navigateTo({ url: '/pages/quiz/quiz' })
   },
 
+  openHotels() {
+    wx.navigateTo({ url: '/pages/hotels/hotels' })
+  },
+
   openGraph() {
     wx.navigateTo({ url: '/pages/graph/graph' })
   },

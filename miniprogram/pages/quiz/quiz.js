@@ -12,6 +12,7 @@ Page({
     loading: false,
     needLogin: false,
     result: null,
+    newBadge: null,
     total: 0
   },
 
@@ -151,7 +152,11 @@ Page({
           userText: this.formatUserAnswer(question, item.userAnswer)
         }
       })
-      this.setData({ phase: 'result', result: { ...result, reviewItems } })
+      this.setData({
+        phase: 'result',
+        result: { ...result, reviewItems },
+        newBadge: result.newBadge || null
+      })
       wx.showToast({ title: `得分 ${result.score}`, icon: 'none' })
     }).catch(() => {})
   },
@@ -166,6 +171,13 @@ Page({
 
   // 再来一次
   onRetry() {
-    this.setData({ phase: 'home', questions: [], answers: [], result: null, currentIndex: 0 })
+    this.setData({
+      phase: 'home',
+      questions: [],
+      answers: [],
+      result: null,
+      newBadge: null,
+      currentIndex: 0
+    })
   }
 })

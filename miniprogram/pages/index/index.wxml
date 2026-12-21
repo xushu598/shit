@@ -21,16 +21,20 @@
   <!-- 快捷入口 -->
   <view class="quick-grid">
     <view class="quick-item" bindtap="openRoutes">
-      <image class="quick-icon" src="/assets/icons/route.svg" mode="aspectFit" />
+      <image class="quick-icon" src="/assets/icons/route.png" mode="aspectFit" />
       <view class="quick-text">主题路线</view>
     </view>
     <view class="quick-item" bindtap="openBadges">
-      <image class="quick-icon" src="/assets/icons/badge.svg" mode="aspectFit" />
+      <image class="quick-icon" src="/assets/icons/badge.png" mode="aspectFit" />
       <view class="quick-text">数字徽章</view>
     </view>
     <view class="quick-item" bindtap="openQuiz">
-      <image class="quick-icon" src="/assets/icons/quiz.svg" mode="aspectFit" />
+      <image class="quick-icon" src="/assets/icons/quiz.png" mode="aspectFit" />
       <view class="quick-text">知识测试</view>
+    </view>
+    <view class="quick-item" bindtap="openHotels">
+      <image class="quick-icon" src="/assets/icons/hotel.png" mode="aspectFit" />
+      <view class="quick-text">住宿推荐</view>
     </view>
   </view>
 

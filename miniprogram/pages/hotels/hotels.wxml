@@ -1,4 +1,6 @@
 <view class="page">
+  <view class="page-intro">非遗主题住宿 / 路线配套推荐</view>
+
   <view class="hotel-card" wx:for="{{hotels}}" wx:key="id">
     <view class="hotel-head">
       <view class="hotel-name">{{item.name}}</view>
@@ -15,10 +17,10 @@
       data-id="{{item.id}}"
       data-subscribed="{{item.subscribed}}"
       bindtap="toggleSubscribe"
-    >{{item.subscribed ? '已订阅' : '订阅酒店'}}</button>
+    >{{item.subscribed ? '已订阅' : '订阅住宿'}}</button>
   </view>
 
-  <view class="empty" wx:if="{{!loading && hotels.length === 0}}">暂无酒店推荐</view>
-  <view class="login-hint" wx:if="{{needLogin}}" bindtap="goLogin">登录后可订阅酒店</view>
+  <view class="empty" wx:if="{{!loading && hotels.length === 0}}">暂无住宿推荐</view>
+  <view class="login-hint" wx:if="{{needLogin}}" bindtap="goLogin">登录后可订阅住宿推荐</view>
   <view class="loading" wx:if="{{loading}}">加载中...</view>
 </view>

@@ -77,6 +77,14 @@
       <view class="detail">答对 {{result.correct}} / {{result.total}} 题 · 获得 {{result.pointsEarned}} 积分</view>
     </view>
 
+    <view class="quiz-badge-card" wx:if="{{newBadge}}">
+      <image class="quiz-badge-image" src="{{newBadge.image}}" mode="aspectFit" />
+      <view class="quiz-badge-info">
+        <view class="quiz-badge-name">获得徽章 · {{newBadge.name}}</view>
+        <view class="quiz-badge-desc">{{newBadge.description}}</view>
+      </view>
+    </view>
+
     <view class="review-card" wx:if="{{result.reviewItems.length > 0}}">
       <view class="review-title">答题解析</view>
       <view class="review-item" wx:for="{{result.reviewItems}}" wx:key="questionId">

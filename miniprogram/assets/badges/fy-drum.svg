@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
-  <circle cx="120" cy="120" r="108" fill="#201a17"/>
-  <circle cx="120" cy="120" r="94" fill="#f3ead7" stroke="#b98a3c" stroke-width="6"/>
-  <circle cx="120" cy="120" r="74" fill="#a9362d"/>
-  <path d="M74 120h92M74 104h92M74 136h92" stroke="#f4efe4" stroke-width="8" stroke-linecap="round"/>
-  <path d="M90 66c20-18 40-18 60 0M90 174c20 18 40 18 60 0" stroke="#b98a3c" stroke-width="7" stroke-linecap="round" fill="none"/>
-  <text x="120" y="195" text-anchor="middle" font-size="20" fill="#201a17" font-family="serif">花鼓双条</text>
-</svg>

@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
-  <circle cx="120" cy="120" r="108" fill="#201a17"/>
-  <circle cx="120" cy="120" r="94" fill="#f3ead7" stroke="#b98a3c" stroke-width="6"/>
-  <path d="M60 144l28-58 32 50 32-44 28 52z" fill="#3f6b5f"/>
-  <path d="M88 150c8-22 22-34 32-34s24 12 32 34" stroke="#a9362d" stroke-width="7" stroke-linecap="round" fill="none"/>
-  <path d="M70 166h100" stroke="#b98a3c" stroke-width="6" stroke-linecap="round"/>
-  <text x="120" y="194" text-anchor="middle" font-size="20" fill="#201a17" font-family="serif">琅琊云锦</text>
-</svg>

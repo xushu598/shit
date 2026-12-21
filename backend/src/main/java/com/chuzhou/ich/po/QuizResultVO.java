@@ -22,6 +22,9 @@ public class QuizResultVO {
     /** 获得积分 */
     private Integer pointsEarned;
 
+    /** 本次新获得的徽章 */
+    private RouteBadgeVO newBadge;
+
     /** 每题判定（含正确答案与解析） */
     private List<Item> items;
 

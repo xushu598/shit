@@ -2,7 +2,7 @@
   <div>
     <el-card shadow="never" class="filter-card">
       <el-form inline>
-        <el-form-item label="酒店名称">
+        <el-form-item label="住宿名称">
           <el-input v-model="query.name" placeholder="输入名称" clearable style="width: 180px" @keyup.enter="load" />
         </el-form-item>
         <el-form-item label="关联路线">
@@ -12,7 +12,7 @@
         </el-form-item>
         <el-form-item>
           <el-button type="primary" :icon="Search" @click="load">查询</el-button>
-          <el-button type="success" :icon="Plus" @click="openDialog()">新增酒店</el-button>
+          <el-button type="success" :icon="Plus" @click="openDialog()">新增住宿</el-button>
         </el-form-item>
       </el-form>
     </el-card>
@@ -20,7 +20,7 @@
     <el-card shadow="never">
       <el-table :data="list" v-loading="loading" stripe>
         <el-table-column prop="id" label="ID" width="70" />
-        <el-table-column prop="name" label="酒店名称" min-width="200" />
+        <el-table-column prop="name" label="住宿名称" min-width="200" />
         <el-table-column prop="regionId" label="地域ID" width="90" />
         <el-table-column prop="routeId" label="路线ID" width="90" />
         <el-table-column prop="address" label="地址" min-width="220" />
@@ -45,9 +45,9 @@
       </el-table>
     </el-card>
 
-    <el-dialog v-model="dialogVisible" :title="form.id ? '编辑酒店' : '新增酒店'" width="620px">
+    <el-dialog v-model="dialogVisible" :title="form.id ? '编辑住宿' : '新增住宿'" width="620px">
       <el-form ref="formRef" :model="form" :rules="rules" label-width="100px">
-        <el-form-item label="酒店名称" prop="name">
+        <el-form-item label="住宿名称" prop="name">
           <el-input v-model="form.name" />
         </el-form-item>
         <el-form-item label="关联路线">
@@ -131,7 +131,7 @@ const emptyForm = () => ({
 
 const form = reactive(emptyForm())
 const rules = {
-  name: [{ required: true, message: '请输入酒店名称', trigger: 'blur' }]
+  name: [{ required: true, message: '请输入住宿名称', trigger: 'blur' }]
 }
 
 async function load() {
