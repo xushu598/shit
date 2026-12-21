@@ -1,0 +1,21 @@
+<view class="login-page">
+  <view class="card">
+    <view class="title">登录</view>
+    <input
+      class="input"
+      placeholder="用户名"
+      data-field="username"
+      bindinput="onInput"
+    />
+    <input
+      class="input"
+      placeholder="密码"
+      password
+      data-field="password"
+      bindinput="onInput"
+      bindconfirm="onLogin"
+    />
+    <button class="login-btn" bindtap="onLogin" loading="{{loading}}" disabled="{{loading}}">登录</button>
+    <view class="tip" bindtap="goRegister">未注册用户请先在个人中心注册</view>
+  </view>
+</view>

@@ -1,0 +1,153 @@
+.profile-page {
+  padding: 24rpx;
+}
+
+.login-card {
+  background: #fbf8f1;
+  border: 1rpx solid #e2d7c3;
+  border-radius: 8rpx;
+  padding: 64rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.avatar-placeholder,
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a9362d, #b98a3c);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  margin-bottom: 16rpx;
+}
+
+.login-text {
+  font-size: 30rpx;
+  color: #606266;
+  margin-bottom: 32rpx;
+}
+
+.login-btn {
+  width: 60%;
+  background: #a9362d;
+  color: #fff;
+  border-radius: 44rpx;
+}
+
+.register-link {
+  margin-top: 24rpx;
+  font-size: 26rpx;
+  color: #3f6b5f;
+}
+
+.user-card {
+  display: flex;
+  align-items: center;
+  background: #fbf8f1;
+  border: 1rpx solid #e2d7c3;
+  border-radius: 8rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+}
+
+.user-card .avatar {
+  margin-bottom: 0;
+  margin-right: 24rpx;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.nickname {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #303133;
+  margin-bottom: 8rpx;
+}
+
+.points {
+  font-size: 26rpx;
+  color: #e6a23c;
+}
+
+.logout {
+  font-size: 26rpx;
+  color: #909399;
+  padding: 8rpx 16rpx;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.menu-item {
+  padding: 24rpx;
+  background: #ffffff;
+  border-radius: 12rpx;
+}
+
+.menu-name {
+  color: #303133;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.menu-desc {
+  margin-top: 8rpx;
+  color: #909399;
+  font-size: 23rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #303133;
+  margin-bottom: 16rpx;
+}
+
+.record-list {
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.record {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  border-bottom: 1rpx solid #f4f4f5;
+}
+
+.record-name {
+  flex: 1;
+  font-size: 28rpx;
+  color: #303133;
+}
+
+.record-time {
+  font-size: 24rpx;
+  color: #909399;
+  margin-right: 16rpx;
+}
+
+.record-points {
+  font-size: 26rpx;
+  color: #e6a23c;
+  font-weight: 600;
+}
+
+.empty {
+  text-align: center;
+  color: #909399;
+  padding: 48rpx 0;
+  font-size: 26rpx;
+}

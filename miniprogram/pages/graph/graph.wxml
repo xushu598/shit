@@ -1,0 +1,90 @@
+<view class="graph-page">
+  <view class="empty" wx:if="{{loading}}">加载图谱中...</view>
+
+  <block wx:if="{{!loading && nodes.length === 0}}">
+    <view class="empty">暂无可展示的非遗关联图谱</view>
+  </block>
+
+  <block wx:if="{{!loading && nodes.length > 0}}">
+  <!-- 图例 -->
+  <view class="legend">
+    <view class="legend-item" wx:for="{{categoryNames}}" wx:key="index">
+      <view class="dot" style="background: {{categoryColors[index]}}"></view>
+      <text>{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 统计 -->
+  <view class="stats">
+    <view class="stat"><text class="num">{{nodes.length}}</text><text class="label">节点</text></view>
+    <view class="stat"><text class="num">{{links.length}}</text><text class="label">关系</text></view>
+  </view>
+
+  <view class="filter-row">
+    <view
+      class="filter-item {{activeCategory === 'all' ? 'active' : ''}}"
+      data-category="all"
+      bindtap="selectCategory"
+    >全部</view>
+    <view
+      class="filter-item {{activeCategory === '0' ? 'active' : ''}}"
+      data-category="0"
+      bindtap="selectCategory"
+    >非遗项目</view>
+    <view
+      class="filter-item {{activeCategory === '1' ? 'active' : ''}}"
+      data-category="1"
+      bindtap="selectCategory"
+    >传承人</view>
+    <view
+      class="filter-item {{activeCategory === '2' ? 'active' : ''}}"
+      data-category="2"
+      bindtap="selectCategory"
+    >地域</view>
+    <view
+      class="filter-item {{activeCategory === '3' ? 'active' : ''}}"
+      data-category="3"
+      bindtap="selectCategory"
+    >分类</view>
+  </view>
+
+  <view class="graph-tip">点击非遗项目节点可进入项目详情</view>
+
+  <!-- 节点列表（以卡片形式展示关联网络） -->
+  <view class="node-list">
+    <view
+      class="node-card"
+      wx:for="{{filteredNodes}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      data-name="{{item.name}}"
+      bindtap="onNodeTap"
+    >
+      <view class="node-dot" style="background: {{categoryColors[item.category]}}"></view>
+      <view class="node-name">{{item.name}}</view>
+      <view class="node-type">{{categoryNames[item.category]}}</view>
+    </view>
+  </view>
+
+  <view class="section-title">重点关系</view>
+  <view class="link-list" wx:if="{{displayLinks.length > 0}}">
+    <view
+      class="link-item"
+      wx:for="{{displayLinks}}"
+      wx:key="index"
+      data-source-name="{{item.sourceName}}"
+      data-target-name="{{item.targetName}}"
+      data-value="{{item.value}}"
+      bindtap="onLinkTap"
+    >
+      <view class="link-main">
+        <text class="link-name">{{item.sourceName}}</text>
+        <text class="link-arrow">→</text>
+        <text class="link-name">{{item.targetName}}</text>
+      </view>
+      <view class="link-value">{{item.value}}</view>
+    </view>
+  </view>
+  <view class="empty" wx:else>暂无关系数据</view>
+  </block>
+</view>

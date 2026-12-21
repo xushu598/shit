@@ -1,0 +1,108 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+  background: #f4efe4;
+  box-sizing: border-box;
+}
+
+.badge-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+}
+
+.badge-card {
+  background: #fbf8f1;
+  border: 1rpx solid #e2d7c3;
+  border-radius: 8rpx;
+  padding: 26rpx;
+  text-align: center;
+}
+
+.badge-mark {
+  width: 96rpx;
+  height: 96rpx;
+  margin: 0 auto 16rpx;
+  border-radius: 50%;
+  color: #ffffff;
+  background: linear-gradient(135deg, #a9362d, #b98a3c);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+}
+
+.badge-image {
+  width: 120rpx;
+  height: 120rpx;
+  margin: 0 auto 16rpx;
+  border-radius: 50%;
+}
+
+.badge-name {
+  color: #201a17;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.badge-route {
+  color: #3f6b5f;
+  font-size: 24rpx;
+  margin-top: 10rpx;
+}
+
+.badge-meta {
+  color: #8b7a67;
+  font-size: 22rpx;
+  margin-top: 10rpx;
+}
+
+.badge-rarity {
+  display: inline-block;
+  margin-top: 12rpx;
+  padding: 4rpx 14rpx;
+  color: #a9362d;
+  background: #f3ead7;
+  border-radius: 6rpx;
+  font-size: 22rpx;
+}
+
+.badge-design {
+  color: #3e3530;
+  font-size: 23rpx;
+  line-height: 1.5;
+  margin-top: 12rpx;
+}
+
+.badge-desc {
+  color: #909399;
+  font-size: 24rpx;
+  line-height: 1.5;
+  margin-top: 12rpx;
+}
+
+.badge-serial,
+.badge-stock {
+  color: #8b7a67;
+  font-size: 22rpx;
+  margin-top: 10rpx;
+}
+
+.badge-time {
+  color: #c0c4cc;
+  font-size: 21rpx;
+  margin-top: 12rpx;
+}
+
+.empty,
+.login-hint,
+.loading {
+  text-align: center;
+  color: #909399;
+  font-size: 27rpx;
+  padding: 80rpx 20rpx;
+}
+
+.login-hint {
+  color: #a9362d;
+}

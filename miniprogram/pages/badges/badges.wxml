@@ -1,0 +1,26 @@
+<view class="page">
+  <view class="badge-grid" wx:if="{{badges.length > 0}}">
+    <view class="badge-card" wx:for="{{badges}}" wx:key="id">
+      <image wx:if="{{item.image}}" class="badge-image" src="{{item.image}}" mode="aspectFit" />
+      <view wx:else class="badge-mark">{{item.code}}</view>
+      <view class="badge-name">{{item.name}}</view>
+      <view class="badge-route">{{item.routeName}}</view>
+      <view class="badge-meta" wx:if="{{item.material || item.designStyle}}">
+        <text wx:if="{{item.material}}">{{item.material}}</text>
+        <text wx:if="{{item.designStyle}}"> · {{item.designStyle}}</text>
+      </view>
+      <view class="badge-rarity" wx:if="{{item.rarity}}">{{item.rarity}}</view>
+      <view class="badge-design" wx:if="{{item.designDesc}}">{{item.designDesc}}</view>
+      <view class="badge-desc">{{item.description}}</view>
+      <view class="badge-serial" wx:if="{{item.serialNo}}">编号：{{item.serialNo}}</view>
+      <view class="badge-stock" wx:if="{{item.limited === 1}}">
+        限量 {{item.issuedQuantity}} / {{item.totalQuantity}}
+      </view>
+      <view class="badge-time" wx:if="{{item.earnedTime}}">{{item.earnedTime}}</view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!loading && !needLogin && badges.length === 0}}">完成路线任务后即可获得数字徽章</view>
+  <view class="login-hint" wx:if="{{needLogin}}" bindtap="goLogin">登录后查看我的徽章</view>
+  <view class="loading" wx:if="{{loading}}">加载中...</view>
+</view>

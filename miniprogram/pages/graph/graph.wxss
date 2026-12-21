@@ -1,0 +1,168 @@
+.graph-page {
+  padding: 24rpx;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24rpx;
+  padding: 24rpx;
+  background: #fbf8f1;
+  border: 1rpx solid #e2d7c3;
+  border-radius: 8rpx;
+  margin-bottom: 24rpx;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 24rpx;
+  color: #606266;
+}
+
+.dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+}
+
+.stats {
+  display: flex;
+  gap: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.stat {
+  flex: 1;
+  background: #fbf8f1;
+  border: 1rpx solid #e2d7c3;
+  border-radius: 8rpx;
+  padding: 32rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.num {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #a9362d;
+}
+
+.label {
+  font-size: 24rpx;
+  color: #909399;
+  margin-top: 8rpx;
+}
+
+.filter-row {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+  overflow-x: auto;
+}
+
+.filter-item {
+  flex: 0 0 auto;
+  padding: 12rpx 22rpx;
+  border-radius: 999rpx;
+  background: #fbf8f1;
+  color: #606266;
+  font-size: 24rpx;
+}
+
+.filter-item.active {
+  background: #a9362d;
+  color: #ffffff;
+}
+
+.graph-tip {
+  margin-bottom: 16rpx;
+  color: #909399;
+  font-size: 23rpx;
+  text-align: center;
+}
+
+.node-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.node-card {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  background: #fbf8f1;
+  border: 1rpx solid #e2d7c3;
+  border-radius: 8rpx;
+  padding: 24rpx;
+}
+
+.node-dot {
+  width: 28rpx;
+  height: 28rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.node-name {
+  flex: 1;
+  font-size: 28rpx;
+  color: #303133;
+}
+
+.node-type {
+  font-size: 22rpx;
+  color: #909399;
+}
+
+.section-title {
+  margin: 24rpx 0 12rpx;
+  color: #303133;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.link-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.link-item {
+  padding: 20rpx;
+  background: #fbf8f1;
+  border: 1rpx solid #e2d7c3;
+  border-radius: 8rpx;
+}
+
+.link-main {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.link-name {
+  font-size: 25rpx;
+  color: #303133;
+}
+
+.link-arrow {
+  color: #a9362d;
+  font-weight: 600;
+}
+
+.link-value {
+  margin-top: 8rpx;
+  color: #909399;
+  font-size: 22rpx;
+}
+
+.empty {
+  padding: 120rpx 24rpx;
+  text-align: center;
+  color: #909399;
+  font-size: 27rpx;
+}

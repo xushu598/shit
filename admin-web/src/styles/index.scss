@@ -1,0 +1,63 @@
+// 非遗文化主题：宣纸、墨色、朱砂、鎏金、青玉
+:root {
+  --ich-paper: #f4efe4;
+  --ich-paper-light: #fbf8f1;
+  --ich-ink: #201a17;
+  --ich-ink-soft: #3e3530;
+  --ich-cinnabar: #a9362d;
+  --ich-gold: #b98a3c;
+  --ich-jade: #3f6b5f;
+  --ich-line: #e2d7c3;
+  --el-color-primary: #a9362d;
+  --el-color-primary-light-3: #c2645d;
+  --el-color-primary-light-5: #d99b96;
+  --el-color-primary-light-7: #efcfcc;
+  --el-color-primary-light-9: #f8eeec;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  font-family: 'Source Han Sans SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  background-color: var(--ich-paper);
+  color: var(--ich-ink-soft);
+}
+
+body {
+  background-image:
+    linear-gradient(rgba(185, 138, 60, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(185, 138, 60, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+h1,
+h2,
+h3,
+h4,
+.el-card__header {
+  font-family: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+  letter-spacing: 0;
+}
+
+.el-card {
+  border-color: var(--ich-line);
+  background: rgba(251, 248, 241, 0.94);
+  box-shadow: 0 8px 24px rgba(32, 26, 23, 0.06);
+}
+
+.el-button--primary {
+  background-color: var(--ich-cinnabar);
+  border-color: var(--ich-cinnabar);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}

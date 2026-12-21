@@ -1,0 +1,45 @@
+<view class="profile-page">
+  <!-- 未登录 -->
+  <view class="login-card" wx:if="{{!loggedIn}}">
+    <view class="avatar-placeholder">非</view>
+    <view class="login-text">未登录</view>
+    <button class="login-btn" bindtap="goLogin">立即登录</button>
+    <view class="register-link" bindtap="goRegister">注册新账号</view>
+  </view>
+
+  <!-- 已登录 -->
+  <block wx:if="{{loggedIn}}">
+    <view class="user-card">
+      <view class="avatar">非</view>
+      <view class="user-info">
+        <view class="nickname">{{userInfo.nickname || userInfo.username || '非遗用户'}}</view>
+        <view class="points">积分：{{userInfo.points || 0}}</view>
+      </view>
+      <view class="logout" bindtap="logout">退出</view>
+    </view>
+
+    <view class="menu-grid">
+      <view class="menu-item" bindtap="openRoutes">
+        <view class="menu-name">主题路线</view>
+        <view class="menu-desc">浏览非遗数字路线</view>
+      </view>
+      <view class="menu-item" bindtap="openBadges">
+        <view class="menu-name">我的徽章</view>
+        <view class="menu-desc">查看已获得的徽章</view>
+      </view>
+      <view class="menu-item" bindtap="openHotels">
+        <view class="menu-name">酒店推荐</view>
+        <view class="menu-desc">订阅路线周边酒店</view>
+      </view>
+      <view class="menu-item" bindtap="openQuiz">
+        <view class="menu-name">知识测试</view>
+        <view class="menu-desc">了解滁州非遗知识</view>
+      </view>
+      <view class="menu-item" bindtap="openGraph">
+        <view class="menu-name">数字图谱</view>
+        <view class="menu-desc">查看项目与地域关联</view>
+      </view>
+    </view>
+
+  </block>
+</view>

@@ -1,0 +1,72 @@
+.page {
+  padding: 24rpx;
+  min-height: 100vh;
+  background: #f4efe4;
+}
+
+.hotel-card {
+  margin-bottom: 20rpx;
+  padding: 24rpx;
+  background: #fbf8f1;
+  border: 1rpx solid #e2d7c3;
+  border-radius: 8rpx;
+}
+
+.hotel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18rpx;
+}
+
+.hotel-name {
+  flex: 1;
+  color: #201a17;
+  font-size: 32rpx;
+  font-weight: 700;
+  font-family: 'Noto Serif SC', 'Songti SC', serif;
+}
+
+.hotel-route {
+  color: #3f6b5f;
+  font-size: 22rpx;
+}
+
+.hotel-address,
+.hotel-price,
+.hotel-desc {
+  color: #3e3530;
+  font-size: 25rpx;
+  line-height: 1.5;
+  margin-top: 10rpx;
+}
+
+.hotel-price {
+  color: #a9362d;
+  font-weight: 600;
+}
+
+.subscribe-btn {
+  margin-top: 18rpx;
+  background: #a9362d;
+  color: #f4efe4;
+  border-radius: 6rpx;
+}
+
+.subscribe-btn.subscribed {
+  background: #f3ead7;
+  color: #8b7a67;
+}
+
+.empty,
+.login-hint,
+.loading {
+  text-align: center;
+  color: #8b7a67;
+  font-size: 26rpx;
+  padding: 80rpx 20rpx;
+}
+
+.login-hint {
+  color: #a9362d;
+}

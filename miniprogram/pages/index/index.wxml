@@ -1,0 +1,76 @@
+<view class="home-page">
+  <!-- 检索 -->
+  <view class="search-box">
+    <input
+      class="search-input"
+      placeholder="搜索非遗项目"
+      value="{{searchName}}"
+      confirm-type="search"
+      bindinput="onSearchInput"
+      bindconfirm="onSearchConfirm"
+    />
+    <view class="search-clear" wx:if="{{searchName}}" bindtap="onClearSearch">x</view>
+  </view>
+
+  <!-- 轮播 banner -->
+  <view class="banner">
+    <view class="banner-title">滁州非遗数字导览</view>
+    <view class="banner-sub">导览 · 任务 · 徽章</view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick-grid">
+    <view class="quick-item" bindtap="openRoutes">
+      <view class="quick-icon">线</view>
+      <view class="quick-text">主题路线</view>
+    </view>
+    <view class="quick-item" bindtap="openBadges">
+      <view class="quick-icon">章</view>
+      <view class="quick-text">数字徽章</view>
+    </view>
+    <view class="quick-item" bindtap="openQuiz">
+      <view class="quick-icon">题</view>
+      <view class="quick-text">知识测试</view>
+    </view>
+    <view class="quick-item" bindtap="openGraph">
+      <view class="quick-icon">谱</view>
+      <view class="quick-text">数字图谱</view>
+    </view>
+  </view>
+
+  <!-- 分类筛选 -->
+  <scroll-view scroll-x class="category-scroll" wx:if="{{displayCategories.length > 0}}">
+    <view
+      class="category-item {{activeCategory === item.id ? 'active' : ''}}"
+      wx:for="{{displayCategories}}"
+      wx:key="name"
+      data-id="{{item.id}}"
+      bindtap="onSelectCategory"
+    >{{item.name}}</view>
+  </scroll-view>
+
+  <!-- 项目列表 -->
+  <view class="project-list">
+    <view class="project-card" wx:for="{{projects}}" wx:key="id" data-id="{{item.id}}" bindtap="onProjectTap">
+      <view class="project-cover" wx:if="{{item.coverImage}}">
+        <image src="{{item.coverImage}}" mode="aspectFill" />
+      </view>
+      <view class="project-info">
+        <view class="project-name">{{item.name}}</view>
+        <view class="project-meta">
+          <text class="tag">{{item.level || '未分级'}}</text>
+          <text class="tag light">{{item.categoryName}}</text>
+          <text class="tag light">{{item.regionName}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!loading && projects.length === 0}}">暂无非遗项目</view>
+  <view class="error" wx:if="{{errorMsg}}">
+    <view class="error-text">{{errorMsg}}</view>
+    <button class="retry-button" size="mini" bindtap="reloadProjects">重新加载</button>
+  </view>
+  <view class="loadmore" wx:if="{{loading}}">加载中...</view>
+  <view class="loadmore" wx:if="{{finished && projects.length > 0}}">没有更多了</view>
+</view>

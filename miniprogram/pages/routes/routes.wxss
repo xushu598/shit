@@ -1,0 +1,71 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+  background: #f4efe4;
+  box-sizing: border-box;
+}
+
+.intro {
+  color: #7a8699;
+  font-size: 26rpx;
+  margin: 8rpx 4rpx 20rpx;
+}
+
+.route-card {
+  background: #fbf8f1;
+  border: 1rpx solid #e2d7c3;
+  border-radius: 8rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 21, 41, 0.06);
+}
+
+.route-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.route-name {
+  color: #201a17;
+  font-family: 'Noto Serif SC', 'Songti SC', serif;
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.feature {
+  color: #b8860b;
+  font-size: 24rpx;
+  padding: 4rpx 12rpx;
+  background: #fff7e0;
+  border-radius: 8rpx;
+}
+
+.route-theme {
+  color: #3f6b5f;
+  font-size: 26rpx;
+  margin-top: 12rpx;
+}
+
+.route-desc {
+  color: #3e3530;
+  font-size: 27rpx;
+  line-height: 1.6;
+  margin-top: 12rpx;
+}
+
+.route-meta {
+  display: flex;
+  gap: 20rpx;
+  color: #909399;
+  font-size: 24rpx;
+  margin-top: 18rpx;
+}
+
+.empty,
+.loading {
+  text-align: center;
+  color: #909399;
+  font-size: 26rpx;
+  padding: 80rpx 0;
+}

@@ -1,0 +1,45 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/project-detail/project-detail",
+    "pages/routes/routes",
+    "pages/route-detail/route-detail",
+    "pages/badges/badges",
+    "pages/hotels/hotels",
+    "pages/quiz/quiz",
+    "pages/graph/graph",
+    "pages/profile/profile",
+    "pages/login/login"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#201a17",
+    "navigationBarTitleText": "滁州非遗",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f4efe4"
+  },
+  "tabBar": {
+    "color": "#8b7a67",
+    "selectedColor": "#a9362d",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/routes/routes",
+        "text": "路线"
+      },
+      {
+        "pagePath": "pages/badges/badges",
+        "text": "徽章"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

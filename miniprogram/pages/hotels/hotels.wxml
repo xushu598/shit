@@ -1,0 +1,24 @@
+<view class="page">
+  <view class="hotel-card" wx:for="{{hotels}}" wx:key="id">
+    <view class="hotel-head">
+      <view class="hotel-name">{{item.name}}</view>
+      <view class="hotel-route" wx:if="{{item.routeName}}">{{item.routeName}}</view>
+    </view>
+    <view class="hotel-address" wx:if="{{item.address}}">{{item.address}}</view>
+    <view class="hotel-price" wx:if="{{item.priceMin}}">
+      参考价 {{item.priceMin}} - {{item.priceMax}}
+    </view>
+    <view class="hotel-desc" wx:if="{{item.description}}">{{item.description}}</view>
+    <button
+      class="subscribe-btn {{item.subscribed ? 'subscribed' : ''}}"
+      size="mini"
+      data-id="{{item.id}}"
+      data-subscribed="{{item.subscribed}}"
+      bindtap="toggleSubscribe"
+    >{{item.subscribed ? '已订阅' : '订阅酒店'}}</button>
+  </view>
+
+  <view class="empty" wx:if="{{!loading && hotels.length === 0}}">暂无酒店推荐</view>
+  <view class="login-hint" wx:if="{{needLogin}}" bindtap="goLogin">登录后可订阅酒店</view>
+  <view class="loading" wx:if="{{loading}}">加载中...</view>
+</view>

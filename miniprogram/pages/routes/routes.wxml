@@ -1,0 +1,19 @@
+<view class="page">
+  <view class="intro">滁州非遗主题数字路线</view>
+
+  <view class="route-card" wx:for="{{routes}}" wx:key="id" data-id="{{item.id}}" bindtap="openRoute">
+    <view class="route-head">
+      <text class="route-name">{{item.name}}</text>
+      <text class="feature" wx:if="{{item.isFeatured === 1}}">推荐</text>
+    </view>
+    <view class="route-theme">{{item.theme}}</view>
+    <view class="route-desc">{{item.description}}</view>
+    <view class="route-meta">
+      <text>{{item.stopCount || 0}} 个点位</text>
+      <text wx:if="{{item.regionName}}">{{item.regionName}}</text>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!loading && routes.length === 0}}">暂无可展示路线</view>
+  <view class="loading" wx:if="{{loading}}">加载中...</view>
+</view>

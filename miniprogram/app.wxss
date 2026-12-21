@@ -1,0 +1,15 @@
+/* 非遗文化主题：宣纸、墨色、朱砂、鎏金 */
+page {
+  background-color: #f4efe4;
+  background-image:
+    linear-gradient(rgba(185, 138, 60, 0.035) 1rpx, transparent 1rpx),
+    linear-gradient(90deg, rgba(185, 138, 60, 0.035) 1rpx, transparent 1rpx);
+  background-size: 44rpx 44rpx;
+  font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 28rpx;
+  color: #3e3530;
+}
+
+.container {
+  padding: 24rpx;
+}

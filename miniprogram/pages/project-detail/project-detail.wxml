@@ -1,0 +1,47 @@
+<view class="detail-page" wx:if="{{project}}">
+  <view class="cover" wx:if="{{project.coverImage}}">
+    <image src="{{project.coverImage}}" mode="aspectFill" />
+  </view>
+  <view class="cover cover-placeholder" wx:else>
+    <view class="placeholder-text">滁州非遗</view>
+  </view>
+
+  <view class="body">
+    <view class="title">{{project.name}}</view>
+    <view class="meta">
+      <text class="tag">{{project.level || '未分级'}}</text>
+      <text class="tag light">{{project.batch || '未标注批次'}}</text>
+      <text class="tag light" wx:if="{{project.categoryName}}">{{project.categoryName}}</text>
+      <text class="tag light" wx:if="{{project.regionName}}">{{project.regionName}}</text>
+    </view>
+
+    <view class="section" wx:if="{{project.protectionUnit}}">
+      <view class="section-title">保护单位</view>
+      <view class="section-content">{{project.protectionUnit}}</view>
+    </view>
+
+    <view class="section" wx:if="{{project.description}}">
+      <view class="section-title">项目简介</view>
+      <view class="section-content">{{project.description}}</view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">公开传承人名录</view>
+      <view class="inheritor-list" wx:if="{{inheritors.length > 0}}">
+        <view class="inheritor-item" wx:for="{{inheritors}}" wx:key="id">
+          <view class="inheritor-name">{{item.name}}</view>
+          <view class="inheritor-meta">
+            <text class="tag light">{{item.level || '未标注级别'}}</text>
+            <text class="tag light" wx:if="{{item.regionName}}">{{item.regionName}}</text>
+          </view>
+          <view class="inheritor-bio" wx:if="{{item.biography}}">{{item.biography}}</view>
+        </view>
+      </view>
+      <view class="section-content muted" wx:if="{{!loadingInheritors && inheritors.length === 0}}">
+        当前暂未录入公开传承人名录，后续由管理员根据官方公示信息补充。
+      </view>
+      <view class="section-content muted" wx:if="{{loadingInheritors}}">加载传承人信息...</view>
+    </view>
+  </view>
+</view>
+<view class="empty" wx:else>项目不存在或已下架</view>

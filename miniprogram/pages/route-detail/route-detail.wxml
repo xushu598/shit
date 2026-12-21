@@ -1,0 +1,96 @@
+<view class="page" wx:if="{{route}}">
+  <view class="hero">
+    <view class="hero-title">{{route.name}}</view>
+    <view class="hero-theme" wx:if="{{route.theme}}">{{route.theme}}</view>
+    <view class="hero-desc">{{route.description}}</view>
+  </view>
+
+  <view class="login-hint" wx:if="{{!loggedIn}}" bindtap="goLogin">
+    <text>完成任务和领取徽章前请先登录</text>
+    <text class="login-hint-action">去登录</text>
+  </view>
+
+  <view class="progress-card" wx:if="{{progress}}">
+    <view class="progress-item">
+      <view class="progress-num">{{progress.completedStops || 0}} / {{progress.totalStops || 0}}</view>
+      <view class="progress-label">已完成点位</view>
+    </view>
+    <view class="progress-item">
+      <view class="progress-num">{{progress.completedTasks || 0}}</view>
+      <view class="progress-label">已完成任务</view>
+    </view>
+  </view>
+
+  <view class="map-block">
+    <map
+      wx:if="{{markers.length > 0}}"
+      id="routeMap"
+      class="route-map"
+      latitude="{{mapCenter.latitude}}"
+      longitude="{{mapCenter.longitude}}"
+      markers="{{markers}}"
+      show-location="{{false}}"
+      scale="13"
+      bindmarkertap="onMarkerTap"
+    ></map>
+    <view class="map-empty" wx:else>点位坐标待录入，地图预览暂未开启</view>
+  </view>
+
+  <view class="section-title">路线点位</view>
+  <view class="stop-card" id="stop-{{item.id}}" wx:for="{{route.stops}}" wx:key="id">
+    <view class="stop-order">{{index + 1}}</view>
+    <view class="stop-body">
+      <view class="stop-name">{{item.name}}</view>
+      <view class="stop-address" wx:if="{{item.address}}">{{item.address}}</view>
+      <view class="stop-desc" wx:if="{{item.description}}">{{item.description}}</view>
+      <view class="precision" wx:if="{{item.locationPrecision}}">坐标精度：{{item.locationPrecision}}</view>
+      <view class="source-link" wx:if="{{item.sourceUrl}}" data-url="{{item.sourceUrl}}" bindtap="copySource">复制来源链接</view>
+      <view
+        class="navigate-link"
+        wx:if="{{item.longitude && item.latitude}}"
+        data-stop-id="{{item.id}}"
+        bindtap="openLocation"
+      >打开地图导航</view>
+
+      <view class="task" wx:for="{{item.tasks}}" wx:for-item="task" wx:key="id">
+        <view class="task-title">
+          <text>{{task.title}}</text>
+          <text class="task-state" wx:if="{{task.completed}}">已完成</text>
+          <text class="task-required" wx:elif="{{task.required}}">必做</text>
+        </view>
+        <view class="task-content">{{task.content}}</view>
+
+        <block wx:if="{{task.taskType === 'READ' && !task.completed}}">
+          <button class="task-button" size="mini" data-stop-id="{{item.id}}" data-task-id="{{task.id}}" bindtap="completeRead">完成阅读</button>
+        </block>
+
+        <block wx:elif="{{task.taskType === 'QUIZ' && !task.completed}}">
+          <view
+            class="option {{selectedAnswers[task.id] === option.key ? 'selected' : ''}}"
+            wx:for="{{task.optionList}}"
+            wx:for-item="option"
+            wx:key="key"
+            data-task-id="{{task.id}}"
+            data-value="{{option.key}}"
+            bindtap="selectAnswer"
+          >{{option.key}}. {{option.label}}</view>
+          <button class="task-button" size="mini" data-stop-id="{{item.id}}" data-task-id="{{task.id}}" bindtap="submitQuiz">提交答案</button>
+        </block>
+
+        <view class="task-done" wx:if="{{task.completed}}">该任务已完成</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-title">路线徽章</view>
+  <view class="badge-list" wx:if="{{route.badges.length > 0}}">
+    <view class="badge-item" wx:for="{{route.badges}}" wx:key="id">
+      <image wx:if="{{item.image}}" class="badge-image" src="{{item.image}}" mode="aspectFit" />
+      <view class="badge-name">{{item.name}}</view>
+      <view class="badge-desc">{{item.description}}</view>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{route.badges.length === 0}}">该路线暂未配置徽章</view>
+</view>
+
+<view class="loading" wx:if="{{loading}}">加载中...</view>

@@ -1,0 +1,94 @@
+<view class="quiz-page">
+  <!-- 未登录引导 -->
+  <view class="login-tip" wx:if="{{needLogin}}">
+    <view class="login-tip-text">登录后才能参与知识测试</view>
+    <button class="login-btn" bindtap="goLogin">去登录</button>
+  </view>
+
+  <!-- 阶段一：选择难度 -->
+  <block wx:if="{{phase === 'home' && !needLogin}}">
+    <view class="panel">
+      <view class="panel-title">选择题目难度</view>
+      <view class="difficulty-grid">
+        <view class="difficulty-item" data-difficulty="all" bindtap="onSelectDifficulty">
+          <view class="diff-name">全部</view>
+          <view class="diff-desc">随机混合</view>
+        </view>
+        <view class="difficulty-item" data-difficulty="1" bindtap="onSelectDifficulty">
+          <view class="diff-name">简单</view>
+          <view class="diff-desc">入门基础</view>
+        </view>
+        <view class="difficulty-item" data-difficulty="2" bindtap="onSelectDifficulty">
+          <view class="diff-name">中等</view>
+          <view class="diff-desc">进阶知识</view>
+        </view>
+        <view class="difficulty-item" data-difficulty="3" bindtap="onSelectDifficulty">
+          <view class="diff-name">困难</view>
+          <view class="diff-desc">挑战高手</view>
+        </view>
+      </view>
+      <view class="loading-tip" wx:if="{{loading}}">加载中...</view>
+    </view>
+  </block>
+
+  <!-- 阶段二：单题答题 -->
+  <block wx:if="{{phase === 'quiz'}}">
+    <!-- 进度 -->
+    <view class="progress-bar">
+      <view class="progress-text">第 {{currentIndex + 1}} / {{total}} 题</view>
+      <view class="progress-track">
+        <view class="progress-fill" style="width: {{(currentIndex + 1) / total * 100}}%"></view>
+      </view>
+    </view>
+
+    <!-- 当前题目 -->
+    <view class="question-card">
+      <view class="q-title">{{currentIndex + 1}}. {{questions[currentIndex].content}}</view>
+      <view class="q-type">
+        {{questions[currentIndex].type === 'single' ? '单选' : questions[currentIndex].type === 'multiple' ? '多选' : '判断'}}
+      </view>
+
+      <view
+        class="option {{opt.selected ? 'active' : ''}}"
+        wx:for="{{questions[currentIndex].optionList}}"
+        wx:for-item="opt"
+        wx:key="key"
+        data-key="{{opt.key}}"
+        bindtap="onSelect"
+      >
+        <text class="opt-key">{{opt.key}}</text>
+        <text class="opt-text">{{opt.text}}</text>
+      </view>
+    </view>
+
+    <!-- 底部导航 -->
+    <view class="nav">
+      <button class="nav-btn" bindtap="onPrev" disabled="{{currentIndex === 0}}">上一题</button>
+      <button class="nav-btn primary" wx:if="{{currentIndex < total - 1}}" bindtap="onNext">下一题</button>
+      <button class="nav-btn submit" wx:if="{{currentIndex === total - 1}}" bindtap="onSubmit">提交答案</button>
+    </view>
+  </block>
+
+  <!-- 阶段三：结果 -->
+  <block wx:if="{{phase === 'result' && result}}">
+    <view class="result-card">
+      <view class="score">{{result.score}}</view>
+      <view class="score-label">得分</view>
+      <view class="detail">答对 {{result.correct}} / {{result.total}} 题 · 获得 {{result.pointsEarned}} 积分</view>
+    </view>
+
+    <view class="review-card" wx:if="{{result.reviewItems.length > 0}}">
+      <view class="review-title">答题解析</view>
+      <view class="review-item" wx:for="{{result.reviewItems}}" wx:key="questionId">
+        <view class="review-question">{{index + 1}}. {{item.content}}</view>
+        <view class="review-user">我的答案：{{item.userText}}</view>
+        <view class="review-answer {{item.isCorrect ? 'correct' : 'wrong'}}">
+          {{item.isCorrect ? '回答正确' : '回答错误'}} · 正确答案：{{item.correctAnswer}}
+        </view>
+        <view class="review-analysis" wx:if="{{item.analysis}}">{{item.analysis}}</view>
+      </view>
+    </view>
+
+    <button class="retry-btn" bindtap="onRetry">再来一次</button>
+  </block>
+</view>
