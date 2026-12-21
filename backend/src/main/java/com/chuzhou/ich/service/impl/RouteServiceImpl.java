@@ -11,6 +11,7 @@ import com.chuzhou.ich.entity.RouteStop;
 import com.chuzhou.ich.entity.RouteTask;
 import com.chuzhou.ich.entity.UserBadge;
 import com.chuzhou.ich.exception.BusinessException;
+import com.chuzhou.ich.common.BadgeEligibility;
 import com.chuzhou.ich.mapper.BadgeMapper;
 import com.chuzhou.ich.mapper.HeritageProjectMapper;
 import com.chuzhou.ich.mapper.RegionMapper;
@@ -322,10 +323,7 @@ public class RouteServiceImpl extends ServiceImpl<RouteMapper, Route> implements
         List<RouteBadgeVO> earned = new ArrayList<>();
         for (Badge badge : badges) {
             LocalDateTime now = LocalDateTime.now();
-            if (badge.getStartTime() != null && now.isBefore(badge.getStartTime())) {
-                continue;
-            }
-            if (badge.getEndTime() != null && now.isAfter(badge.getEndTime())) {
+            if (!BadgeEligibility.withinTime(badge, now)) {
                 continue;
             }
 
@@ -342,11 +340,7 @@ public class RouteServiceImpl extends ServiceImpl<RouteMapper, Route> implements
                     .eq(UserBadge::getUserId, userId)
                     .eq(UserBadge::getBadgeId, badge.getId()));
             if (exists == 0) {
-                int issued = badge.getIssuedQuantity() == null ? 0 : badge.getIssuedQuantity();
-                int totalQuantity = badge.getTotalQuantity() == null ? 0 : badge.getTotalQuantity();
-                if (Integer.valueOf(1).equals(badge.getLimited())
-                        && totalQuantity > 0
-                        && issued >= totalQuantity) {
+                if (!BadgeEligibility.hasQuota(badge)) {
                     continue;
                 }
 
@@ -355,6 +349,7 @@ public class RouteServiceImpl extends ServiceImpl<RouteMapper, Route> implements
                 userBadge.setBadgeId(badge.getId());
                 userBadge.setEarnedTime(LocalDateTime.now());
                 userBadge.setStatus(1);
+                int issued = badge.getIssuedQuantity() == null ? 0 : badge.getIssuedQuantity();
                 if (org.springframework.util.StringUtils.hasText(badge.getSerialPrefix())) {
                     int nextNo = issued + 1;
                     userBadge.setSerialNo(badge.getSerialPrefix() + String.format("%03d", nextNo));
