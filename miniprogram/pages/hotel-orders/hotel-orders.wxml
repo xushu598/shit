@@ -1,13 +1,13 @@
 <view class="page">
   <view class="login-tip" wx:if="{{needLogin}}">
-    <view class="login-text">登录后查看住宿订单</view>
+    <view class="login-text">登录后查看预订意向</view>
     <button class="login-btn" bindtap="goLogin">去登录</button>
   </view>
 
   <view class="order-card" wx:for="{{orders}}" wx:key="id">
     <view class="order-head">
       <view class="hotel-name">{{item.hotelName}}</view>
-      <view class="status">{{item.status === 'PENDING' ? '待确认' : item.status === 'CANCELLED' ? '已取消' : '已确认'}}</view>
+      <view class="status">{{item.status === 'PENDING' ? '意向待确认' : item.status === 'CANCELLED' ? '已取消' : '已确认'}}</view>
     </view>
     <view class="room-name">{{item.roomName}} · {{item.roomCount}}间</view>
     <view class="date-row">
@@ -24,12 +24,12 @@
         size="mini"
         data-id="{{item.id}}"
         bindtap="cancel"
-      >取消订单</button>
+      >取消意向</button>
     </view>
   </view>
 
   <view class="empty" wx:if="{{!loading && !needLogin && orders.length === 0}}">
-    <view>暂无住宿订单</view>
+    <view>暂无预订意向</view>
     <button class="go-btn" bindtap="goHotels">去找住宿</button>
   </view>
 </view>

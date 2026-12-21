@@ -8,6 +8,8 @@
     <view class="hotel-desc">{{hotel.description}}</view>
   </view>
 
+  <view class="demo-note">以下为路线配套住宿演示，提交后仅形成预订意向，不产生真实订单。</view>
+
   <view class="panel">
     <view class="panel-title">入住日期</view>
     <view class="date-row">
@@ -67,7 +69,7 @@
       <text class="total-label">合计</text>
       <text class="total-price">¥{{totalPrice}}</text>
     </view>
-    <button class="submit-btn" bindtap="submit" disabled="{{submitting}}">提交预订</button>
+    <button class="submit-btn" bindtap="submit" disabled="{{submitting}}">提交预订意向</button>
   </view>
 </view>
 

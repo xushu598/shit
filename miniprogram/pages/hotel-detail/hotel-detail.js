@@ -26,7 +26,7 @@ Page({
   loadDetail(id) {
     get(`/hotels/${id}`).then((data) => {
       this.setData({ hotel: data, rooms: data.rooms || [] })
-      wx.setNavigationBarTitle({ title: data.name || '住宿详情' })
+      wx.setNavigationBarTitle({ title: data.name || '非遗主题住宿' })
     }).catch(() => {})
   },
 
@@ -104,7 +104,7 @@ Page({
       remark
     }).then(() => {
       this.setData({ submitting: false })
-      wx.showToast({ title: '预订成功', icon: 'success' })
+      wx.showToast({ title: '已提交预订意向', icon: 'success' })
       setTimeout(() => {
         wx.redirectTo({ url: '/pages/hotel-orders/hotel-orders' })
       }, 600)

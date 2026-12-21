@@ -78,7 +78,7 @@ public class HotelBookingController {
         order.setStatus("PENDING");
         order.setRemark(dto.getRemark());
         hotelOrderMapper.insert(order);
-        return Result.success("预订成功", toVO(order, hotel.getName(), room.getName()));
+        return Result.success("已提交预订意向", toVO(order, hotel.getName(), room.getName()));
     }
 
     @GetMapping("/mine")

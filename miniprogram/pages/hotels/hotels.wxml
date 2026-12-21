@@ -1,8 +1,10 @@
 <view class="page">
   <view class="page-intro">
     <text>非遗主题住宿 / 路线配套推荐</text>
-    <text class="orders-link" bindtap="openOrders">我的订单</text>
+    <text class="orders-link" bindtap="openOrders">预订意向</text>
   </view>
+
+  <view class="demo-note">演示推荐，不构成真实预订或价格承诺</view>
 
   <view class="search-box">
     <input

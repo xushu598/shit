@@ -31,6 +31,17 @@
   line-height: 1.5;
 }
 
+.demo-note {
+  margin: 20rpx 24rpx 0;
+  padding: 18rpx 22rpx;
+  background: #fff7e0;
+  border: 1rpx solid #e6c66e;
+  border-radius: 8rpx;
+  color: #8b7a67;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
 .panel {
   margin: 20rpx 24rpx 0;
   padding: 24rpx;

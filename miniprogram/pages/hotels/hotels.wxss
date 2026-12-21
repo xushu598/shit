@@ -18,6 +18,12 @@
   font-size: 24rpx;
 }
 
+.demo-note {
+  margin: -8rpx 4rpx 18rpx;
+  color: #a9362d;
+  font-size: 22rpx;
+}
+
 .search-box {
   margin-bottom: 18rpx;
 }
