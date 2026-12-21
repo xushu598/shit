@@ -41,6 +41,16 @@ if errorlevel 1 (
     exit /b 1
 )
 
+for %%f in ("%~dp0sql\*_incremental.sql") do (
+    echo Running %%~nxf ...
+    "%MYSQL_EXE%" -uroot -p%DB_PASSWORD% --default-character-set=utf8mb4 < "%%f"
+    if errorlevel 1 (
+        echo [ERROR] %%~nxf failed.
+        pause
+        exit /b 1
+    )
+)
+
 echo.
 echo Database initialized!
 echo Admin account will be auto-created on first backend start (admin / admin123)
