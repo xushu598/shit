@@ -80,6 +80,12 @@ const routes = [
         meta: { title: '酒店推荐' }
       },
       {
+        path: 'feedback',
+        name: 'Feedback',
+        component: () => import('@/views/FeedbackList.vue'),
+        meta: { title: '使用反馈' }
+      },
+      {
         path: 'user',
         name: 'User',
         component: () => import('@/views/UserList.vue'),

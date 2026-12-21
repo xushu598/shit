@@ -5,8 +5,10 @@ import com.chuzhou.ich.common.UserContext;
 import com.chuzhou.ich.entity.Badge;
 import com.chuzhou.ich.entity.UserBadge;
 import com.chuzhou.ich.entity.Route;
+import com.chuzhou.ich.entity.User;
 import com.chuzhou.ich.mapper.BadgeMapper;
 import com.chuzhou.ich.mapper.UserBadgeMapper;
+import com.chuzhou.ich.mapper.UserMapper;
 import com.chuzhou.ich.po.UserBadgeVO;
 import com.chuzhou.ich.service.RouteService;
 import lombok.RequiredArgsConstructor;
@@ -31,6 +33,7 @@ public class BadgeController {
     private final RouteService routeService;
     private final BadgeMapper badgeMapper;
     private final UserBadgeMapper userBadgeMapper;
+    private final UserMapper userMapper;
 
     @GetMapping("/mine")
     public Result<List<UserBadgeVO>> mine() {
@@ -85,6 +88,11 @@ public class BadgeController {
         result.put("items", items);
         result.put("total", all.size());
         result.put("earned", ownedIds.size());
+        User user = userMapper.selectById(userId);
+        int points = user != null && user.getPoints() != null ? user.getPoints() : 0;
+        int level = points / 50 + 1;
+        result.put("points", points);
+        result.put("level", level);
         return Result.success(result);
     }
 }

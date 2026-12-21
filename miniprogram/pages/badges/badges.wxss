@@ -27,6 +27,12 @@
   margin-top: 10rpx;
 }
 
+.growth-line {
+  color: #3f6b5f;
+  font-size: 24rpx;
+  margin-top: 6rpx;
+}
+
 .collection-track {
   height: 12rpx;
   margin-top: 14rpx;

@@ -4,7 +4,8 @@ const app = getApp()
 Page({
   data: {
     loggedIn: false,
-    userInfo: null
+    userInfo: null,
+    level: 1
   },
 
   onShow() {
@@ -23,7 +24,8 @@ Page({
 
   loadUserInfo() {
     get('/auth/me').then((data) => {
-      this.setData({ userInfo: data })
+      const points = data.points || 0
+      this.setData({ userInfo: data, level: Math.floor(points / 50) + 1 })
     }).catch(() => {
       if (!wx.getStorageSync('token')) {
         this.setData({ loggedIn: false, userInfo: null })
@@ -86,5 +88,9 @@ Page({
 
   openHotels() {
     wx.navigateTo({ url: '/pages/hotels/hotels' })
+  },
+
+  openFeedback() {
+    wx.navigateTo({ url: '/pages/feedback/feedback' })
   }
 })

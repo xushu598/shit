@@ -44,7 +44,11 @@
         </el-menu-item>
         <el-menu-item index="/hotel">
           <el-icon><House /></el-icon>
-          <span>酒店推荐</span>
+          <span>住宿推荐</span>
+        </el-menu-item>
+        <el-menu-item index="/feedback">
+          <el-icon><ChatLineSquare /></el-icon>
+          <span>使用反馈</span>
         </el-menu-item>
         <el-menu-item index="/user">
           <el-icon><User /></el-icon>

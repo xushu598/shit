@@ -6,6 +6,8 @@ Page({
     total: 0,
     earned: 0,
     progressPercent: 0,
+    points: 0,
+    level: 1,
     loading: false,
     needLogin: false
   },
@@ -26,6 +28,8 @@ Page({
         total,
         earned,
         progressPercent,
+        points: data.points || 0,
+        level: data.level || 1,
         loading: false
       })
     }).catch((err) => {

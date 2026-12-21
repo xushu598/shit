@@ -6,6 +6,7 @@
     "pages/route-detail/route-detail",
     "pages/badges/badges",
     "pages/hotels/hotels",
+    "pages/feedback/feedback",
     "pages/quiz/quiz",
     "pages/graph/graph",
     "pages/profile/profile",

@@ -2,6 +2,7 @@
   <view class="collection-card" wx:if="{{badges.length > 0}}">
     <view class="collection-title">徽章收集册</view>
     <view class="collection-count">{{earned}} / {{total}}</view>
+    <view class="growth-line">非遗等级 {{level}} · 积分 {{points}}</view>
     <view class="collection-track">
       <view class="collection-fill" style="width: {{progressPercent}}%"></view>
     </view>

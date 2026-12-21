@@ -13,7 +13,7 @@
       <view class="avatar">非</view>
       <view class="user-info">
         <view class="nickname">{{userInfo.nickname || userInfo.username || '非遗用户'}}</view>
-        <view class="points">积分：{{userInfo.points || 0}}</view>
+        <view class="points">等级 {{level}} · 积分 {{userInfo.points || 0}}</view>
       </view>
       <view class="logout" bindtap="logout">退出</view>
     </view>
@@ -28,8 +28,8 @@
         <view class="menu-desc">查看已获得的徽章</view>
       </view>
       <view class="menu-item" bindtap="openHotels">
-        <view class="menu-name">酒店推荐</view>
-        <view class="menu-desc">订阅路线周边酒店</view>
+        <view class="menu-name">住宿推荐</view>
+        <view class="menu-desc">查看路线配套住宿</view>
       </view>
       <view class="menu-item" bindtap="openQuiz">
         <view class="menu-name">知识测试</view>
@@ -38,6 +38,10 @@
       <view class="menu-item" bindtap="openGraph">
         <view class="menu-name">数字图谱</view>
         <view class="menu-desc">查看项目与地域关联</view>
+      </view>
+      <view class="menu-item" bindtap="openFeedback">
+        <view class="menu-name">使用反馈</view>
+        <view class="menu-desc">帮助改进非遗导览</view>
       </view>
     </view>
 
