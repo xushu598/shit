@@ -8,6 +8,7 @@ Page({
     loggedIn: false,
     markers: [],
     mapCenter: null,
+    badgeOverlay: null,
     selectedAnswers: {},
     submitting: false,
     loading: false,
@@ -165,11 +166,12 @@ Page({
     }).then((result) => {
       this.setData({ submitting: false })
       if (result && result.earnedBadge) {
-        const names = (result.newlyEarnedBadges || []).map((item) => item.name).join('、')
-        wx.showModal({
-          title: '获得数字徽章',
-          content: `恭喜获得「${names}」`,
-          showCancel: false
+        const badge = (result.newlyEarnedBadges || [])[0] || {}
+        this.setData({
+          badgeOverlay: {
+            name: badge.name || '数字徽章',
+            image: badge.image || ''
+          }
         })
       } else {
         wx.showToast({ title: '任务完成', icon: 'success' })
@@ -178,6 +180,10 @@ Page({
     }).catch(() => {
       this.setData({ submitting: false })
     })
+  },
+
+  closeBadgeOverlay() {
+    this.setData({ badgeOverlay: null })
   },
 
   copySource(e) {

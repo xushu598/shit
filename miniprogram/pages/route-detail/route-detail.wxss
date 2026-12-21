@@ -255,3 +255,62 @@
   color: #909399;
   padding: 80rpx 0;
 }
+
+.badge-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(32, 26, 23, 0.62);
+}
+
+.badge-overlay-card {
+  width: 520rpx;
+  padding: 40rpx 32rpx;
+  text-align: center;
+  background: #fbf8f1;
+  border: 1rpx solid #b98a3c;
+  border-radius: 12rpx;
+  animation: badge-pop 0.38s ease-out;
+}
+
+.badge-overlay-image {
+  width: 220rpx;
+  height: 220rpx;
+  margin: 0 auto 20rpx;
+}
+
+.badge-overlay-title {
+  color: #b98a3c;
+  font-size: 26rpx;
+}
+
+.badge-overlay-name {
+  margin-top: 10rpx;
+  color: #201a17;
+  font-size: 42rpx;
+  font-weight: 700;
+  font-family: 'Noto Serif SC', 'Songti SC', serif;
+}
+
+.badge-overlay-tip {
+  margin-top: 24rpx;
+  color: #8b7a67;
+  font-size: 22rpx;
+}
+
+@keyframes badge-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  70% {
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

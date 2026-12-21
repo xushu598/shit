@@ -21,20 +21,16 @@
   <!-- 快捷入口 -->
   <view class="quick-grid">
     <view class="quick-item" bindtap="openRoutes">
-      <view class="quick-icon">线</view>
+      <image class="quick-icon" src="/assets/icons/route.svg" mode="aspectFit" />
       <view class="quick-text">主题路线</view>
     </view>
     <view class="quick-item" bindtap="openBadges">
-      <view class="quick-icon">章</view>
+      <image class="quick-icon" src="/assets/icons/badge.svg" mode="aspectFit" />
       <view class="quick-text">数字徽章</view>
     </view>
     <view class="quick-item" bindtap="openQuiz">
-      <view class="quick-icon">题</view>
+      <image class="quick-icon" src="/assets/icons/quiz.svg" mode="aspectFit" />
       <view class="quick-text">知识测试</view>
-    </view>
-    <view class="quick-item" bindtap="openGraph">
-      <view class="quick-icon">谱</view>
-      <view class="quick-text">数字图谱</view>
     </view>
   </view>
 

@@ -94,3 +94,12 @@
 </view>
 
 <view class="loading" wx:if="{{loading}}">加载中...</view>
+
+<view class="badge-overlay" wx:if="{{badgeOverlay}}" bindtap="closeBadgeOverlay">
+  <view class="badge-overlay-card">
+    <image wx:if="{{badgeOverlay.image}}" class="badge-overlay-image" src="{{badgeOverlay.image}}" mode="aspectFit" />
+    <view class="badge-overlay-title">获得数字徽章</view>
+    <view class="badge-overlay-name">{{badgeOverlay.name}}</view>
+    <view class="badge-overlay-tip">点击关闭</view>
+  </view>
+</view>
