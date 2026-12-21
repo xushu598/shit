@@ -1,0 +1,173 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: 140rpx;
+  background: #f4efe4;
+}
+
+.hero {
+  padding: 30rpx 24rpx;
+  background: #201a17;
+  color: #f4efe4;
+}
+
+.hotel-name {
+  font-size: 40rpx;
+  font-weight: 700;
+  font-family: 'Noto Serif SC', 'Songti SC', serif;
+}
+
+.hotel-meta {
+  display: flex;
+  gap: 18rpx;
+  margin-top: 14rpx;
+  color: #d8c9ad;
+  font-size: 24rpx;
+}
+
+.hotel-desc {
+  margin-top: 18rpx;
+  color: #e8dfce;
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+
+.panel {
+  margin: 20rpx 24rpx 0;
+  padding: 24rpx;
+  background: #fbf8f1;
+  border: 1rpx solid #e2d7c3;
+  border-radius: 8rpx;
+}
+
+.panel-title {
+  margin-bottom: 18rpx;
+  color: #201a17;
+  font-size: 28rpx;
+  font-weight: 600;
+  font-family: 'Noto Serif SC', 'Songti SC', serif;
+}
+
+.date-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.date-item {
+  min-width: 220rpx;
+  padding: 18rpx 22rpx;
+  background: #ffffff;
+  border: 1rpx solid #e2d7c3;
+  border-radius: 8rpx;
+  color: #3e3530;
+  font-size: 27rpx;
+  text-align: center;
+}
+
+.date-arrow {
+  color: #a9362d;
+  font-size: 30rpx;
+}
+
+.room-card {
+  padding: 20rpx;
+  border: 1rpx solid #e2d7c3;
+  border-radius: 8rpx;
+  margin-bottom: 16rpx;
+}
+
+.room-card.active {
+  border-color: #a9362d;
+  background: #fff7e0;
+}
+
+.room-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.room-name {
+  color: #201a17;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.room-price {
+  color: #a9362d;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.room-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+  margin-top: 12rpx;
+  color: #8b7a67;
+  font-size: 23rpx;
+}
+
+.form-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f0e7d6;
+}
+
+.label {
+  width: 140rpx;
+  color: #3e3530;
+  font-size: 26rpx;
+}
+
+.input {
+  flex: 1;
+  font-size: 26rpx;
+  color: #201a17;
+}
+
+.footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 18rpx 24rpx;
+  background: #ffffff;
+  border-top: 1rpx solid #e2d7c3;
+}
+
+.total {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+}
+
+.total-label {
+  color: #8b7a67;
+  font-size: 24rpx;
+}
+
+.total-price {
+  color: #a9362d;
+  font-size: 38rpx;
+  font-weight: 700;
+}
+
+.submit-btn {
+  width: 260rpx;
+  background: #a9362d;
+  color: #f4efe4;
+  border-radius: 8rpx;
+}
+
+.empty {
+  padding: 120rpx 24rpx;
+  text-align: center;
+  color: #909399;
+  font-size: 28rpx;
+}

@@ -1,7 +1,31 @@
 <view class="page">
-  <view class="page-intro">非遗主题住宿 / 路线配套推荐</view>
+  <view class="page-intro">
+    <text>非遗主题住宿 / 路线配套推荐</text>
+    <text class="orders-link" bindtap="openOrders">我的订单</text>
+  </view>
 
-  <view class="hotel-card" wx:for="{{hotels}}" wx:key="id">
+  <view class="search-box">
+    <input
+      class="search-input"
+      placeholder="搜索住宿名称"
+      value="{{keyword}}"
+      confirm-type="search"
+      bindinput="onSearchInput"
+      bindconfirm="onSearchConfirm"
+    />
+  </view>
+
+  <scroll-view scroll-x class="route-scroll" wx:if="{{routes.length > 0}}">
+    <view
+      class="route-chip {{routeId === item.id ? 'active' : ''}}"
+      wx:for="{{routes}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onSelectRoute"
+    >{{item.name}}</view>
+  </scroll-view>
+
+  <view class="hotel-card" wx:for="{{hotels}}" wx:key="id" data-id="{{item.id}}" bindtap="openHotel">
     <view class="hotel-head">
       <view class="hotel-name">{{item.name}}</view>
       <view class="hotel-route" wx:if="{{item.routeName}}">{{item.routeName}}</view>
@@ -12,12 +36,11 @@
     </view>
     <view class="hotel-desc" wx:if="{{item.description}}">{{item.description}}</view>
     <button
-      class="subscribe-btn {{item.subscribed ? 'subscribed' : ''}}"
+      class="room-btn"
       size="mini"
+      catchtap="openHotel"
       data-id="{{item.id}}"
-      data-subscribed="{{item.subscribed}}"
-      bindtap="toggleSubscribe"
-    >{{item.subscribed ? '已订阅' : '订阅住宿'}}</button>
+    >查看房型</button>
   </view>
 
   <view class="empty" wx:if="{{!loading && hotels.length === 0}}">暂无住宿推荐</view>

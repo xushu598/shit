@@ -1,0 +1,80 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+  background: #f4efe4;
+}
+
+.order-card {
+  margin-bottom: 20rpx;
+  padding: 24rpx;
+  background: #fbf8f1;
+  border: 1rpx solid #e2d7c3;
+  border-radius: 8rpx;
+}
+
+.order-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hotel-name {
+  color: #201a17;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.status {
+  color: #a9362d;
+  font-size: 24rpx;
+}
+
+.room-name,
+.date-row,
+.guest {
+  margin-top: 12rpx;
+  color: #3e3530;
+  font-size: 25rpx;
+}
+
+.date-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18rpx;
+}
+
+.order-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18rpx;
+}
+
+.price {
+  color: #a9362d;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.cancel-btn {
+  background: #ffffff;
+  color: #a9362d;
+  border: 1rpx solid #e2d7c3;
+  border-radius: 6rpx;
+}
+
+.login-tip,
+.empty {
+  padding: 120rpx 24rpx;
+  text-align: center;
+  color: #8b7a67;
+}
+
+.login-btn,
+.go-btn {
+  width: 220rpx;
+  margin: 30rpx auto 0;
+  background: #a9362d;
+  color: #f4efe4;
+  border-radius: 8rpx;
+}

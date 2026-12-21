@@ -6,6 +6,8 @@
     "pages/route-detail/route-detail",
     "pages/badges/badges",
     "pages/hotels/hotels",
+    "pages/hotel-detail/hotel-detail",
+    "pages/hotel-orders/hotel-orders",
     "pages/feedback/feedback",
     "pages/quiz/quiz",
     "pages/graph/graph",
