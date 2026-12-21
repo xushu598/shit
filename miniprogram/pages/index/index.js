@@ -53,12 +53,18 @@ Page({
     if (this.data.loading || this.data.finished) return
     this.setData({ loading: true })
 
-    get('/heritage/project/page', {
+    const params = {
       current: this.data.page,
-      size: this.data.size,
-      name: this.data.searchName || undefined,
-      categoryId: this.data.activeCategory || undefined
-    }).then((data) => {
+      size: this.data.size
+    }
+    if (this.data.searchName) {
+      params.name = this.data.searchName
+    }
+    if (this.data.activeCategory) {
+      params.categoryId = this.data.activeCategory
+    }
+
+    get('/heritage/project/page', params).then((data) => {
       const records = data.records || []
       const projects = this.data.page === 1 ? records : this.data.projects.concat(records)
       this.setData({

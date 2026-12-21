@@ -4,6 +4,7 @@ Page({
   data: {
     project: null,
     inheritors: [],
+    sources: [],
     loadingInheritors: false
   },
 
@@ -12,6 +13,7 @@ Page({
     if (id) {
       this.loadDetail(id)
       this.loadInheritors(id)
+      this.loadSources(id)
     }
   },
 
@@ -32,6 +34,23 @@ Page({
       this.setData({ inheritors: data.records || [], loadingInheritors: false })
     }).catch(() => {
       this.setData({ loadingInheritors: false })
+    })
+  },
+
+  loadSources(id) {
+    get(`/heritage/project/${id}/sources`).then((data) => {
+      this.setData({ sources: data || [] })
+    }).catch(() => {})
+  },
+
+  copySource(e) {
+    const url = e.currentTarget.dataset.url
+    if (!url) return
+    wx.setClipboardData({
+      data: url,
+      success: () => {
+        wx.showToast({ title: '来源链接已复制', icon: 'none' })
+      }
     })
   },
 

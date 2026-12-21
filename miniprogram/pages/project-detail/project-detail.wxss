@@ -117,6 +117,36 @@
   line-height: 1.5;
 }
 
+.source-item {
+  padding: 18rpx;
+  background: #ffffff;
+  border: 1rpx solid #e8decb;
+  border-radius: 8rpx;
+  margin-top: 12rpx;
+}
+
+.source-title {
+  color: #201a17;
+  font-size: 26rpx;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.source-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 8rpx;
+  color: #8b7a67;
+  font-size: 22rpx;
+}
+
+.source-url {
+  margin-top: 10rpx;
+  color: #a9362d;
+  font-size: 24rpx;
+}
+
 .empty {
   padding: 120rpx 24rpx;
   text-align: center;

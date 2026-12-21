@@ -6,6 +6,8 @@ import com.chuzhou.ich.common.Result;
 import com.chuzhou.ich.entity.Category;
 import com.chuzhou.ich.entity.Inheritor;
 import com.chuzhou.ich.entity.Region;
+import com.chuzhou.ich.entity.SourceReference;
+import com.chuzhou.ich.mapper.SourceReferenceMapper;
 import com.chuzhou.ich.po.HeritageProjectVO;
 import com.chuzhou.ich.po.InheritorVO;
 import com.chuzhou.ich.service.CategoryService;
@@ -29,6 +31,7 @@ public class HeritageController {
     private final InheritorService inheritorService;
     private final CategoryService categoryService;
     private final RegionService regionService;
+    private final SourceReferenceMapper sourceReferenceMapper;
 
     @GetMapping("/project/page")
     public Result<PageResult<HeritageProjectVO>> pageProject(
@@ -44,6 +47,15 @@ public class HeritageController {
     @GetMapping("/project/{id}")
     public Result<HeritageProjectVO> getProject(@PathVariable Long id) {
         return Result.success(projectService.detail(id));
+    }
+
+    @GetMapping("/project/{id}/sources")
+    public Result<List<SourceReference>> projectSources(@PathVariable Long id) {
+        return Result.success(sourceReferenceMapper.selectList(
+                new com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper<SourceReference>()
+                        .eq(SourceReference::getBizType, "project")
+                        .eq(SourceReference::getBizId, id)
+                        .orderByAsc(SourceReference::getId)));
     }
 
     @GetMapping("/inheritor/page")

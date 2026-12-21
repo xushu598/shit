@@ -42,6 +42,18 @@
       </view>
       <view class="section-content muted" wx:if="{{loadingInheritors}}">加载传承人信息...</view>
     </view>
+
+    <view class="section" wx:if="{{sources.length > 0}}">
+      <view class="section-title">公开资料来源</view>
+      <view class="source-item" wx:for="{{sources}}" wx:key="id">
+        <view class="source-title">{{item.title}}</view>
+        <view class="source-meta">
+          <text wx:if="{{item.publisher}}">{{item.publisher}}</text>
+          <text wx:if="{{item.confidence}}">{{item.confidence === 'official' ? '官方来源' : item.confidence === 'media' ? '媒体报道' : '待核验'}}</text>
+        </view>
+        <view class="source-url" wx:if="{{item.url}}" data-url="{{item.url}}" bindtap="copySource">复制来源链接</view>
+      </view>
+    </view>
   </view>
 </view>
 <view class="empty" wx:else>项目不存在或已下架</view>
