@@ -25,19 +25,27 @@
     "list": [
       {
         "pagePath": "pages/index/index",
-        "text": "首页"
+        "text": "首页",
+        "iconPath": "assets/tabs/home.png",
+        "selectedIconPath": "assets/tabs/home-active.png"
       },
       {
         "pagePath": "pages/routes/routes",
-        "text": "路线"
+        "text": "路线",
+        "iconPath": "assets/tabs/route-tab.png",
+        "selectedIconPath": "assets/tabs/route-tab-active.png"
       },
       {
         "pagePath": "pages/badges/badges",
-        "text": "徽章"
+        "text": "徽章",
+        "iconPath": "assets/tabs/badge-tab.png",
+        "selectedIconPath": "assets/tabs/badge-tab-active.png"
       },
       {
         "pagePath": "pages/profile/profile",
-        "text": "我的"
+        "text": "我的",
+        "iconPath": "assets/tabs/profile.png",
+        "selectedIconPath": "assets/tabs/profile-active.png"
       }
     ]
   },
